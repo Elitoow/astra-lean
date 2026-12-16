@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+node_modules/
+bin/
+obj/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+.astra-arena/
+local/
+.env
+.DS_Store
+Thumbs.db

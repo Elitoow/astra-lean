@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "speed": "standard",
+    "codex_version": "RECORD",
+    "quota_unit": "RECORD",
+    "repository_commit": "RECORD",
+    "randomization_seed": "RECORD"
+  },
+  "uniform_rates_usd_per_million": null,
+  "attempts": []
+}

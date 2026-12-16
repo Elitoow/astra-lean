@@ -1,0 +1,20 @@
+{
+  "name": "astra-lean-local",
+  "plugins": [
+    {
+      "name": "astra-lean",
+      "source": {
+        "source": "local",
+        "path": "./plugins/astra-lean"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "interface": {
+    "displayName": "Astra Lean Local"
+  }
+}

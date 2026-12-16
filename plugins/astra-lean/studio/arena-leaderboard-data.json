@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "title": "Astra Benchmark Arena — ARENA-01",
+  "status": "planning_only",
+  "published_results": false,
+  "budget_target_pp": 20.0,
+  "phase_allocations_pp": {
+    "calibration": 2.0,
+    "main": 14.0,
+    "confirmation": 4.0
+  },
+  "metrics": [
+    "quota_delta_pp",
+    "total_tokens",
+    "uncached_input_tokens",
+    "cached_input_tokens",
+    "output_tokens",
+    "latency_seconds",
+    "quality_score",
+    "optimizer_tool_calls"
+  ],
+  "participants": [
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "version": "v5.4.0",
+      "results": null
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman",
+      "version": "v5.1.0",
+      "results": null
+    },
+    {
+      "id": "rtk",
+      "name": "RTK",
+      "version": "v1.3.0",
+      "results": null
+    },
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "version": "v0.46.0",
+      "results": null
+    },
+    {
+      "id": "context-mode",
+      "name": "Context Mode",
+      "version": "v2.2.20",
+      "results": null
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "version": "v0.9.130",
+      "results": null
+    },
+    {
+      "id": "serena",
+      "name": "Serena",
+      "version": "v2.1.0",
+      "results": null
+    },
+    {
+      "id": "tokeneconomizer",
+      "name": "TokenEconomizer",
+      "version": "v0.1.0",
+      "results": null
+    },
+    {
+      "id": "astra-lean",
+      "name": "Astra Lean",
+      "version": "0.9.0-alpha.1",
+      "results": null
+    },
+    {
+      "id": "codex-native",
+      "name": "Codex Native",
+      "version": "Codex CLI 0.177.4",
+      "results": null
+    }
+  ],
+  "models": [
+    {
+      "family": "Astra",
+      "slug": "gpt-6.3-astra",
+      "results": null
+    },
+    {
+      "family": "Sol",
+      "slug": "gpt-6.2-sol",
+      "results": null
+    },
+    {
+      "family": "Terra",
+      "slug": "gpt-6.1-terra",
+      "results": null
+    },
+    {
+      "family": "Luna",
+      "slug": "gpt-6-luna",
+      "results": null
+    }
+  ],
+  "note": "No inference results have been collected. Null fields mean not run, not zero."
+}

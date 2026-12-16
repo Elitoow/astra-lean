@@ -1,0 +1,40 @@
+test_bad_cache (test_lean.Tests.test_bad_cache) ... ok
+test_bad_reasoning (test_lean.Tests.test_bad_reasoning) ... ok
+test_duplicate (test_lean.Tests.test_duplicate) ... ok
+test_empty (test_lean.Tests.test_empty) ... ok
+test_failed (test_lean.Tests.test_failed) ... ok
+test_hook_disabled (test_lean.Tests.test_hook_disabled) ... ok
+test_hook_metadata (test_lean.Tests.test_hook_metadata) ... ok
+test_install (test_lean.Tests.test_install) ... ok
+test_install_no_overwrite (test_lean.Tests.test_install_no_overwrite) ... ok
+test_malformed (test_lean.Tests.test_malformed) ... ok
+test_manifest (test_lean.Tests.test_manifest) ... ok
+test_missing (test_lean.Tests.test_missing) ... ok
+test_preview (test_lean.Tests.test_preview) ... ok
+test_report (test_lean.Tests.test_report) ... ok
+test_search (test_lean.Tests.test_search) ... ok
+test_secret (test_lean.Tests.test_secret) ... ok
+test_symbols (test_lean.Tests.test_symbols) ... ok
+test_symlink (test_lean.Tests.test_symlink) ... ok
+test_traversal (test_lean.Tests.test_traversal) ... ok
+test_uninstall_modified (test_lean.Tests.test_uninstall_modified) ... ok
+test_usage (test_lean.Tests.test_usage) ... ok
+test_wrong_types (test_lean.Tests.test_wrong_types) ... ok
+test_cumulative (test_studio.StudioTests.test_cumulative) ... ok
+test_discovery (test_studio.StudioTests.test_discovery) ... ok
+test_http (test_studio.StudioTests.test_http) ... ok
+test_invalid_counters (test_studio.StudioTests.test_invalid_counters) ... ok
+test_limits_not_fabricated (test_studio.StudioTests.test_limits_not_fabricated) ... ok
+test_limits_snapshot (test_studio.StudioTests.test_limits_snapshot) ... ok
+test_partial_record (test_studio.StudioTests.test_partial_record) ... ok
+test_privacy (test_studio.StudioTests.test_privacy) ... ok
+test_profile (test_studio.StudioTests.test_profile) ... ok
+test_stdio (test_studio.StudioTests.test_stdio) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.965s
+
+OK
+
+JavaScript syntax check: PASS (node --check).
+Browser smoke: BLOCKED (ERR_BLOCKED_BY_ADMINISTRATOR on localhost).

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Lean Studio — Qualificação P09.4</title>
+<style>
+:root{color-scheme:dark;--bg:#151619;--panel:#202227;--line:#34363e;--muted:#a2a5b0;--fg:#e9eaf0;--accent:#b4a0ff;--good:#78dba7;--bad:#ffb5a8;--warn:#ffd98a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:24px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:21px;margin:0}h2{font-size:16px;margin:0 0 12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.muted,small{color:var(--muted)}.tag{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:11px}a{color:var(--accent)}
+.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#29251d;color:#f3e5c2;border-radius:4px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.metric{background:#18191d;border:1px solid var(--line);border-radius:9px;padding:13px}.metric h3{font-size:14px;margin:0 0 8px}.metric strong{font-size:23px;display:block;margin:5px 0}.negative{color:var(--good)}.positive{color:var(--bad)}.pending{color:var(--warn)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1050px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}code{font-size:11px;color:#d6ceff}.small{font-size:12px;line-height:1.5}.status{min-height:20px;color:var(--muted)}footer{color:var(--muted);font-size:12px;line-height:1.6;margin:18px 0}@media(max-width:600px){main{padding:12px}.panel{padding:12px;margin:10px 0}h1{font-size:18px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>ASTRA LEAN <span class="muted">/</span> P09.4 Multi-Workload</h1><small>Benchmark Lab no Studio local · preparação sem inferência</small></div><div class="row"><span class="tag">14 blocos · 28 workspaces</span><a href="./developer-intelligence">Developer Intelligence P09.5</a><a href="./benchmark">Histórico P09.1</a><a href="./">Voltar ao Studio</a></div></header>
+<section class="panel"><div class="notice"><strong>Gate bloqueado para execução.</strong> P09.4 contém fixtures sintéticas, avaliadores, hashes e ordem experimental. Nenhuma inferência foi executada. A revisão assistida por IA foi congelada separadamente; a revisão humana independente continua pendente. Valores históricos são somente contexto e não são resultados de P09.4. Bytes de contexto não são tokens nem economia de franquia.</div><p id="status" class="status" role="status">Carregando matriz local…</p></section>
+<section class="panel"><h2>Tokens e entrada nova</h2><div id="tokens" class="grid"></div><p class="small muted">Medidas de tokens da P09.1, por par histórico. Uma amostra por par; sem causalidade ou generalização. P09.4 ainda não tem resultados.</p></section>
+<section class="panel"><h2>Qualidade</h2><div id="quality" class="grid"></div><p class="small muted">Notas abaixo vêm da revisão técnica assistida por IA, não de revisão humana independente. O avaliador determinístico 6/6 é outro indicador e permanece separado.</p></section>
+<section class="panel"><h2>Latência</h2><div id="latency" class="grid"></div><p class="small muted">Latência por execução histórica; não agregada com tokens ou qualidade. P09.4 ainda não tem resultados.</p></section>
+<section class="panel"><h2>Prontidão experimental P09.4</h2><div id="readiness" class="grid"></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Categoria</th><th>Projeto</th><th>Rota B</th><th>Elegibilidade</th><th>Ordem</th><th>Hash inicial</th><th>Estado</th></tr></thead><tbody id="matrix"></tbody></table></div></section>
+<footer>Uso local e somente leitura. A matriz de avaliadores privados fica fora dos workspaces destinados aos agentes. Bypass preserva o prompt e os arquivos originais; tarefas incompatíveis com os módulos permanecem Bypass. Nenhuma interface injeta contexto automaticamente no compositor.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(title,value,detail,cls=''){return '<article class="metric"><h3>'+esc(title)+'</h3><strong class="'+esc(cls)+'">'+esc(value)+'</strong><div class="small">'+esc(detail)+'</div></article>'}
+function pct(x){return (x>0?'+':'')+x.toFixed(2)+'%'}
+function render(d){
+  const pre=d.preflight, hist=d.historical.pairs, ai=d.ai_review;
+  $('status').textContent='Matriz carregada · '+d.matrix.workloads.length+' tarefas · preflight '+pre.status+' · execução de IA: não iniciada.';
+  $('tokens').innerHTML=hist.map(p=>card(p.name,pct(p.tokens_total_pct)+' total',pct(p.input_new_uncached_pct)+' entrada nova sem cache · observação histórica de um par',p.tokens_total_pct<0?'negative':'positive')).join('')+
+    card('P09.4','Sem resultado','Nenhum token ou economia foi medido nesta preparação.','pending');
+  $('quality').innerHTML=ai.rows.map(r=>card(r.arm+' · '+r.route,r.ai_assisted_score.toFixed(1)+'/10','Revisão IA · avaliador '+r.automatic_grader+' · '+r.label+' · '+r.quality_note,'')).join('')+
+    card('Revisão humana','Pendente','Gate para liberar qualquer execução P09.4.','pending');
+  $('latency').innerHTML=hist.map(p=>card(p.name,pct(p.latency_pct)+' latência',p.baseline_latency_seconds.toFixed(3)+' s → '+p.candidate_latency_seconds.toFixed(3)+' s · um par histórico',p.latency_pct<0?'negative':'positive')).join('')+
+    card('P09.4','Sem resultado','Sem latência de inferência nesta preparação.','pending');
+  $('readiness').innerHTML=[
+    card('Elegíveis','6 de 14','Seletivo passou no preflight local: logs Unity/Webpack, código Python, unittest Python e pipeline Python.',''),
+    card('Bypass','8 de 14','Limitações mantidas: C#, Unity C#, JavaScript AST, Jest, dotnet test, Unity build sem pipeline e índice grande incompleto.',''),
+    card('Ordem AB / BA',pre.orders.AB+' / '+pre.orders.BA,'Balanceada no total; dentro das seis tarefas seletivas: '+pre.eligible_orders.AB+' / '+pre.eligible_orders.BA+'.',''),
+    card('Hashes','28/28 íntegros','A e B têm árvores independentes com conteúdo inicial idêntico por bloco.','')
+  ].join('');
+  $('matrix').innerHTML=d.matrix.workloads.map(w=>'<tr><td>'+esc(w.id)+'</td><td>'+esc(w.category)+'</td><td>'+esc(w.project)+'</td><td>'+esc(w.module)+'</td><td>'+(w.eligible?'Seletivo candidato':'Bypass')+'</td><td>'+esc(w.order)+'</td><td><code>'+esc(w.initial_tree_sha256.slice(0,16))+'…</code></td><td>Preparado · não executado</td></tr>').join('');
+}
+fetch('./qualification-data').then(r=>{if(!r.ok)throw Error();return r.json()}).then(render).catch(()=>{$('status').textContent='Dados locais indisponíveis; nenhum resultado inferido.'});
+</script></body></html>

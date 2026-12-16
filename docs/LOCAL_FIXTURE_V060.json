@@ -1,0 +1,12 @@
+{
+  "scope": "Synthetic fixture only; raw bytes read/preview bytes, NOT model tokens, API or subscription savings.",
+  "responses": 2000,
+  "identical_totals": true,
+  "stateless_raw_bytes": 2795001,
+  "cold_index_raw_bytes": 2795001,
+  "warm_index_raw_bytes": 0,
+  "index_database_bytes": 1183744,
+  "raw_log_bytes": 1108912,
+  "preview_utf8_bytes": 3743,
+  "diagnostic_preserved": true
+}

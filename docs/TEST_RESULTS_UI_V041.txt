@@ -1,0 +1,9 @@
+PASS automatic binding and live start
+PASS rebind on next poll
+PASS missing metadata clears data and stops
+PASS explicit manual fallback
+PASS return to current thread
+PASS delayed automatic response cannot replace manual selection
+
+Node --check: index.html PASS; band.html PASS.
+Browser: Chromium file navigation blocked by administrator; no visual smoke test.

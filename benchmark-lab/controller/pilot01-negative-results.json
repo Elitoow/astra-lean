@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": "Pilot 01 desktop results recorded in the supplied Pilot 02 protocol and the user's mission context",
+  "campaign": "Pilot 01 — Codex Desktop; separate from all CLI results",
+  "preserve_as_historical_only": true,
+  "results": [
+    {"benchmark": "BENCH-01", "winner": "Astra original", "valid": true},
+    {"benchmark": "BENCH-02", "winner": "Astra original", "valid": true},
+    {"benchmark": "BENCH-03", "winner": null, "valid": false, "reason": "A habilidade exigida não estava disponível"}
+  ],
+  "quality": "A avaliação independente de qualidade foi preservada.",
+  "valid_pair_summary": {
+    "original_total_tokens": 239132,
+    "astra_lean_total_tokens": 267954,
+    "astra_lean_total_tokens_delta_percent": 12.0528,
+    "original_uncached_input_tokens": 16627,
+    "astra_lean_uncached_input_tokens": 19542,
+    "astra_lean_uncached_input_delta_percent": 17.5329,
+    "quality_score_each": "9/9"
+  },
+  "interpretation": "Astra Lean v0.6 consumiu mais tokens totais e mais entrada sem cache nos dois pares válidos; não inferir economia. Não agregar ou substituir estes dados com medições CLI do Piloto 02."
+}

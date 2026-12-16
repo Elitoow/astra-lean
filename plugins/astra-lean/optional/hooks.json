@@ -1,0 +1,1 @@
+{"hooks":{"PostToolUse":[{"matcher":"^Bash$","hooks":[{"type":"command","command":"python \"${PLUGIN_ROOT}/skills/astra-lean/scripts/observe.py\"","timeout":5,"statusMessage":"Astra Lean local observation"}]}]}}

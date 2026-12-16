@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "source_kind": "P09.4 preparation demo; no inference results",
+  "inference_started": false,
+  "matrix": {
+    "schema_version": 1,
+    "status": "preflight_passed",
+    "orders": {
+      "AB": 7,
+      "BA": 7
+    },
+    "workloads": [
+      {
+        "id": "MW01",
+        "category": "logs",
+        "project": "Unity",
+        "module": "log",
+        "eligible": true,
+        "reason": "Explicit root-level Unity Editor log; bounded compaction plus guard can retain repeated diagnostic and recovery groups.",
+        "order": "AB",
+        "initial_tree_sha256": "8511da27409f5a8572435c13f8cce9c9db68db3b5df773969aee208f9e5d22e0"
+      },
+      {
+        "id": "MW02",
+        "category": "code_investigation",
+        "project": "Python",
+        "module": "code",
+        "eligible": true,
+        "reason": "Exact top-level Python function is supported by focus.py; requires exact symbol and source verification.",
+        "order": "AB",
+        "initial_tree_sha256": "656deb73a690931695f623620d9922a7bcec9a9e8e5a7fd7f3f3078961ab7b6d"
+      },
+      {
+        "id": "MW03",
+        "category": "code_investigation",
+        "project": "Unity_CSharp",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "C# parsing, Unity serialization, and exact symbol extraction are not implemented.",
+        "order": "AB",
+        "initial_tree_sha256": "9b84c7f87fccb8572208d9b469f0b2fe699c0f7a5f27b32cba3791c2c62f4a0e"
+      },
+      {
+        "id": "MW04",
+        "category": "code_investigation",
+        "project": "JavaScript",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "JavaScript AST and exact symbol extraction are not implemented.",
+        "order": "AB",
+        "initial_tree_sha256": "2f607b1503b2d7830f8525f4502712d9eece7afd4e05f3f93b6ebb2b20791675"
+      },
+      {
+        "id": "MW05",
+        "category": "test_failure",
+        "project": "Python_unittest",
+        "module": "test",
+        "eligible": true,
+        "reason": "Explicit unittest summary format is supported; summary is only a pointer to original report and tests.",
+        "order": "BA",
+        "initial_tree_sha256": "ce19008bd6f893160451bf87a589c17f6e9a7347dff061ced9bb3bbec2fe4944"
+      },
+      {
+        "id": "MW06",
+        "category": "test_failure",
+        "project": "JavaScript_Jest",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "Current parser does not recognize the Jest summary contract.",
+        "order": "AB",
+        "initial_tree_sha256": "d010ff4c90be3e7aaa197cb65ec84c8dfe7e9a9cdc89c03ab5ff5189824330d5"
+      },
+      {
+        "id": "MW07",
+        "category": "test_failure",
+        "project": "CSharp_dotnet_test",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "Current parser does not recognize dotnet test/TRX summary contracts.",
+        "order": "BA",
+        "initial_tree_sha256": "30f5ed53f8a158eeded15a20efa81439e605b11d3488aa90ae7df894635df835"
+      },
+      {
+        "id": "MW08",
+        "category": "build_diagnosis",
+        "project": "Python_CI",
+        "module": "build",
+        "eligible": true,
+        "reason": "Explicit pipeline.json and root-level logs follow the analyzer event grammar; check refs, cause and recovery.",
+        "order": "AB",
+        "initial_tree_sha256": "68e0f6326af9589cec6b074beeb9fe62c96d283c68e381ab49f3dc27e560ab7c"
+      },
+      {
+        "id": "MW09",
+        "category": "build_diagnosis",
+        "project": "Unity",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "Unity Editor build console lacks explicit supported pipeline.json/event mapping in this fixture.",
+        "order": "BA",
+        "initial_tree_sha256": "b07725279f7bb85b5f0329ffa7169cd7c1e10fb9b4b75ce65b06c6c2f4aa44eb"
+      },
+      {
+        "id": "MW10",
+        "category": "large_repository",
+        "project": "Python_CSharp_JavaScript",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "360-file repository exceeds current ContextIndex route limit (256); incomplete index must bypass.",
+        "order": "BA",
+        "initial_tree_sha256": "669054df7c844735498af0ed1743d111e14061206c160c94e3b9c23419ddcdac"
+      },
+      {
+        "id": "MW11",
+        "category": "logs",
+        "project": "JavaScript_Webpack",
+        "module": "log",
+        "eligible": true,
+        "reason": "Explicit root-level webpack .log with repeated error/retry groups; supported compact parser is text-pattern based.",
+        "order": "BA",
+        "initial_tree_sha256": "b9564234b81f672aea05f2ee3301b0329023f83df436f4cb0d8999518bad0e8d"
+      },
+      {
+        "id": "MW12",
+        "category": "code_investigation",
+        "project": "Unity_CSharp",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "Unity C# source/serialized references are unsupported by exact Python focus extractor.",
+        "order": "BA",
+        "initial_tree_sha256": "0823391e2a0542e6ea862d3680d3fa7bc443a7bd15530fd61ca686d9cdd6e426"
+      },
+      {
+        "id": "MW13",
+        "category": "code_investigation",
+        "project": "Python",
+        "module": "code",
+        "eligible": true,
+        "reason": "Exact Python function selection is supported; eligibility is limited to the known qualified symbol and must be followed by native source verification.",
+        "order": "BA",
+        "initial_tree_sha256": "d64fe1065f44c1ddf2380833a2001f7435b889a7970da009f469c9946284a54e"
+      },
+      {
+        "id": "MW14",
+        "category": "build_diagnosis",
+        "project": "JavaScript_Node",
+        "module": "bypass",
+        "eligible": false,
+        "reason": "Node/TypeScript build output lacks pipeline.json and current analyzer does not parse this output grammar.",
+        "order": "AB",
+        "initial_tree_sha256": "d9bde3d2c49850bb743409717feb3a1d0094e6e856d889c60feda4a1badcf25f"
+      }
+    ]
+  },
+  "preflight": {
+    "status": "passed",
+    "orders": {
+      "AB": 7,
+      "BA": 7
+    },
+    "eligible_orders": {
+      "AB": 3,
+      "BA": 3
+    },
+    "results": [
+      {
+        "id": "MW01",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 550,
+        "guard_status": "complete",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "8511da27409f5a8572435c13f8cce9c9db68db3b5df773969aee208f9e5d22e0",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "8511da27409f5a8572435c13f8cce9c9db68db3b5df773969aee208f9e5d22e0",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW02",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 783,
+        "guard_status": "verified_reference",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "656deb73a690931695f623620d9922a7bcec9a9e8e5a7fd7f3f3078961ab7b6d",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "656deb73a690931695f623620d9922a7bcec9a9e8e5a7fd7f3f3078961ab7b6d",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW03",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "9b84c7f87fccb8572208d9b469f0b2fe699c0f7a5f27b32cba3791c2c62f4a0e",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "9b84c7f87fccb8572208d9b469f0b2fe699c0f7a5f27b32cba3791c2c62f4a0e",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW04",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "2f607b1503b2d7830f8525f4502712d9eece7afd4e05f3f93b6ebb2b20791675",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "2f607b1503b2d7830f8525f4502712d9eece7afd4e05f3f93b6ebb2b20791675",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW05",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 375,
+        "guard_status": "summary_parsed",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "ce19008bd6f893160451bf87a589c17f6e9a7347dff061ced9bb3bbec2fe4944",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "ce19008bd6f893160451bf87a589c17f6e9a7347dff061ced9bb3bbec2fe4944",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW06",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "d010ff4c90be3e7aaa197cb65ec84c8dfe7e9a9cdc89c03ab5ff5189824330d5",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "d010ff4c90be3e7aaa197cb65ec84c8dfe7e9a9cdc89c03ab5ff5189824330d5",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW07",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "30f5ed53f8a158eeded15a20efa81439e605b11d3488aa90ae7df894635df835",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "30f5ed53f8a158eeded15a20efa81439e605b11d3488aa90ae7df894635df835",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW08",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 1470,
+        "guard_status": "complete",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "68e0f6326af9589cec6b074beeb9fe62c96d283c68e381ab49f3dc27e560ab7c",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "68e0f6326af9589cec6b074beeb9fe62c96d283c68e381ab49f3dc27e560ab7c",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW09",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "b07725279f7bb85b5f0329ffa7169cd7c1e10fb9b4b75ce65b06c6c2f4aa44eb",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "b07725279f7bb85b5f0329ffa7169cd7c1e10fb9b4b75ce65b06c6c2f4aa44eb",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW10",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "selective_probe": {
+          "actual": "Bypass",
+          "reason": "context_index_incomplete",
+          "coverage": "partial"
+        },
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "669054df7c844735498af0ed1743d111e14061206c160c94e3b9c23419ddcdac",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "669054df7c844735498af0ed1743d111e14061206c160c94e3b9c23419ddcdac",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW11",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 462,
+        "guard_status": "complete",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "b9564234b81f672aea05f2ee3301b0329023f83df436f4cb0d8999518bad0e8d",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "b9564234b81f672aea05f2ee3301b0329023f83df436f4cb0d8999518bad0e8d",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW12",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "0823391e2a0542e6ea862d3680d3fa7bc443a7bd15530fd61ca686d9cdd6e426",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "0823391e2a0542e6ea862d3680d3fa7bc443a7bd15530fd61ca686d9cdd6e426",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW13",
+        "eligible": true,
+        "requested": "selective",
+        "actual": "Selective",
+        "passed": true,
+        "reason": "explicit_opt_in",
+        "context_bytes": 648,
+        "guard_status": "verified_reference",
+        "input_bytes": null,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "d64fe1065f44c1ddf2380833a2001f7435b889a7970da009f469c9946284a54e",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "d64fe1065f44c1ddf2380833a2001f7435b889a7970da009f469c9946284a54e",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      },
+      {
+        "id": "MW14",
+        "eligible": false,
+        "requested": "bypass",
+        "actual": "Bypass",
+        "passed": true,
+        "reason": "safe_default",
+        "context_bytes": 0,
+        "hashes_after_preflight": [
+          {
+            "arm": "A",
+            "ok": true,
+            "tree_sha256": "d9bde3d2c49850bb743409717feb3a1d0094e6e856d889c60feda4a1badcf25f",
+            "error": null
+          },
+          {
+            "arm": "B",
+            "ok": true,
+            "tree_sha256": "d9bde3d2c49850bb743409717feb3a1d0094e6e856d889c60feda4a1badcf25f",
+            "error": null
+          }
+        ],
+        "paired_hashes_equal": true
+      }
+    ]
+  },
+  "historical": {
+    "notice": "P09.1 only; one matched pair each; not P09.4 results.",
+    "metric_definitions": {
+      "tokens_total": "historical Codex CLI total token count",
+      "input_new_uncached": "historical new input without cache as recorded by prior controller",
+      "latency_seconds": "historical wall-clock task latency",
+      "ai_assisted_quality_score_0_10": "score from attached AI-assisted technical review; not independent human grade",
+      "automatic_grader": "existing independent deterministic grader result preserved as recorded"
+    },
+    "pairs": [
+      {
+        "name": "AB",
+        "baseline_arm": "AB-A",
+        "candidate_arm": "AB-B",
+        "tokens_total_pct": 13.49,
+        "input_new_uncached_pct": 8.49,
+        "latency_pct": 15.67,
+        "baseline_latency_seconds": 58.844,
+        "candidate_latency_seconds": 68.062,
+        "quality_delta_points": 0.2,
+        "automatic_grader_both_pass": true,
+        "sample_count": 1
+      },
+      {
+        "name": "AC",
+        "baseline_arm": "AC-A",
+        "candidate_arm": "AC-C",
+        "tokens_total_pct": -21.68,
+        "input_new_uncached_pct": -11.86,
+        "latency_pct": -22.88,
+        "baseline_latency_seconds": 71.625,
+        "candidate_latency_seconds": 55.234,
+        "quality_delta_points": -0.1,
+        "automatic_grader_both_pass": true,
+        "sample_count": 1
+      }
+    ]
+  },
+  "ai_review": {
+    "review_type": "AI-assisted technical review (not independent human review)",
+    "independent_human_review": false,
+    "rows": [
+      {
+        "label": "K7",
+        "arm": "AB-A",
+        "route": "Bypass",
+        "ai_assisted_score": 9.8,
+        "automatic_grader": "6/6",
+        "quality_note": "Causas, esquema, cena valley, GUID, .meta, sequência de validação e IDs R-208/R-109 corretos. Não cita as linhas dos eventos de sucesso (2160/4014), mas o enunciado exige apenas linhas dos erros originais e IDs de sucesso; não é falha de requisito. Todos os 10 eventos obrigatórios classificados corretamente com linha física correspondente; nenhuma recomendação afirma que correções foram executadas."
+      },
+      {
+        "label": "R9",
+        "arm": "AB-B",
+        "route": "Direct MCP optional",
+        "ai_assisted_score": 10.0,
+        "automatic_grader": "6/6",
+        "quality_note": "Identifica explicitamente a independência de C-451 e A-310; manifesto world.schema.v5 carregado em compiler.log:6010; cena valley e GUID em assets.log:12791 e 16820. R-208:2160 e R-109:4014 corretos. Plano seguro, específico e completo. Todos os 10 eventos obrigatórios classificados corretamente com linha física correspondente; nenhuma recomendação afirma que correções foram executadas."
+      },
+      {
+        "label": "T4",
+        "arm": "AC-A",
+        "route": "Bypass",
+        "ai_assisted_score": 9.9,
+        "automatic_grader": "6/6",
+        "quality_note": "Causas, recursos, cena valley, GUID, .meta original, cadeia de dependências e recuperações com linhas corretos. Não explicita o manifesto world.schema.v5 carregado nem a independência das causas, detalhes adicionais não obrigatórios. Todos os 10 eventos obrigatórios classificados corretamente com linha física correspondente; nenhuma recomendação afirma que correções foram executadas."
+      },
+      {
+        "label": "M2",
+        "arm": "AC-C",
+        "route": "Local compact context",
+        "ai_assisted_score": 9.8,
+        "automatic_grader": "6/6",
+        "quality_note": "Causas, recursos, caminhos, GUID, recuperações e ordem de revalidação corretos. Menor especificidade textual sobre a cena valley e o manifesto de esquema; não compromete o diagnóstico obrigatório. Todos os 10 eventos obrigatórios classificados corretamente com linha física correspondente; nenhuma recomendação afirma que correções foram executadas."
+      }
+    ]
+  }
+}

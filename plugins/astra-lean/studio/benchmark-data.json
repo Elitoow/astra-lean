@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "data_kind": "historical_demo",
+  "source_runs": [
+    "P09.1-L01-AB",
+    "P09.1-L01-AC"
+  ],
+  "source_note": "Frozen Codex CLI results; separate from prior Desktop pilots.",
+  "human_review": "pending",
+  "inference_started_by_demo": false,
+  "results": [
+    {
+      "pair": "AB",
+      "arm": "A",
+      "route": "Bypass",
+      "tokens_total": 145138,
+      "input_new": 8779,
+      "latency_seconds": 58.844,
+      "shell_output_bytes": 9598,
+      "mcp_text_bytes": 0,
+      "tool_output_bytes": 9598,
+      "tool_calls": 7,
+      "automatic_grade": "6/6",
+      "context_input_bytes": 0
+    },
+    {
+      "pair": "AB",
+      "arm": "B",
+      "route": "Direct MCP optional",
+      "tokens_total": 164714,
+      "input_new": 9524,
+      "latency_seconds": 68.062,
+      "shell_output_bytes": 6570,
+      "mcp_text_bytes": 1390,
+      "tool_output_bytes": 7960,
+      "tool_calls": 9,
+      "automatic_grade": "6/6",
+      "context_input_bytes": 0
+    },
+    {
+      "pair": "AC",
+      "arm": "A",
+      "route": "Bypass",
+      "tokens_total": 183982,
+      "input_new": 9461,
+      "latency_seconds": 71.625,
+      "shell_output_bytes": 7697,
+      "mcp_text_bytes": 0,
+      "tool_output_bytes": 7697,
+      "tool_calls": 9,
+      "automatic_grade": "6/6",
+      "context_input_bytes": 0
+    },
+    {
+      "pair": "AC",
+      "arm": "C",
+      "route": "Local compact context",
+      "tokens_total": 144101,
+      "input_new": 8339,
+      "latency_seconds": 55.234,
+      "shell_output_bytes": 5011,
+      "mcp_text_bytes": 0,
+      "tool_output_bytes": 5011,
+      "tool_calls": 7,
+      "automatic_grade": "6/6",
+      "context_input_bytes": 1390
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": "AB",
+      "comparison": "Direct MCP optional vs Bypass",
+      "tokens_total_pct": 13.49,
+      "input_new_pct": 8.49,
+      "conclusion": "Observed increase; one successful MCP call. No general causal conclusion."
+    },
+    {
+      "pair": "AC",
+      "comparison": "Local compact context vs Bypass",
+      "tokens_total_pct": -21.68,
+      "input_new_pct": -11.86,
+      "latency_pct": -22.88,
+      "shell_output_pct": -34.9,
+      "conclusion": "Observed decrease in this pair; human review pending and no general causal conclusion."
+    }
+  ],
+  "historical_notice": "Earlier Astra Lean P01/P02/P08 outcomes remain archived separately. Do not merge Desktop and CLI results."
+}

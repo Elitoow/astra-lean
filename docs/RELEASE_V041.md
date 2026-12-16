@@ -1,0 +1,7 @@
+# Release 0.4.1 — Smart Band
+
+- Baseline: v0.4.0, instalada no Windows e validada visualmente pelo usuário em Studio e Band. Preservados o Core, os dois entrypoints e o mecanismo de instalação.
+- Nova ferramenta app-only `astra_current`, sem argumentos, usa `_meta.threadId` da chamada e valida arquivo de rollout pelo nome exato e metadados estruturados. Sem ID ou match, retorna estado explícito. Sem leitura cruzada baseada em projeto, horário ou última atividade. Seleção manual continua disponível.
+- Títulos estruturados pelo índice, com fallback. Atualização automática ao abrir e a cada 10 s, quando visível; identificação refeita a cada chamada, descarte de respostas antigas após troca de modo. Layout responsivo compacto, link Studio copiável. Perfil sincronizado quando snapshots são recebidos. Studio global preservado.
+- 52 testes Python passaram no Linux, incluindo 11 novos testes; sintaxe JS de ambos os painéis passou. Teste isolado do Band com DOM e host MCP simulados: 6 cenários aprovados. O Chromium bloqueou navegação por política administrativa (`ERR_BLOCKED_BY_ADMINISTRATOR`); não houve inspeção de pixels nem renderização real da v0.4.1. Teste de integração final depende do Codex Desktop do usuário, especialmente entrega de metadado `threadId`. Em Windows sem privilégio de symlink, os dois testes pertinentes podem ser ignorados.
+- Nenhuma medição de redução de franquia. Sem API paga, hooks habilitados ou alterações do modelo, esforço ou arquivos internos do Codex. O botão Studio não promete navegação direta: copia link confirmado no host.

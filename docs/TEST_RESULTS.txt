@@ -1,0 +1,27 @@
+test_bad_cache (test_lean.Tests.test_bad_cache) ... ok
+test_bad_reasoning (test_lean.Tests.test_bad_reasoning) ... ok
+test_duplicate (test_lean.Tests.test_duplicate) ... ok
+test_empty (test_lean.Tests.test_empty) ... ok
+test_failed (test_lean.Tests.test_failed) ... ok
+test_hook_disabled (test_lean.Tests.test_hook_disabled) ... ok
+test_hook_metadata (test_lean.Tests.test_hook_metadata) ... ok
+test_install (test_lean.Tests.test_install) ... ok
+test_install_no_overwrite (test_lean.Tests.test_install_no_overwrite) ... ok
+test_malformed (test_lean.Tests.test_malformed) ... ok
+test_manifest (test_lean.Tests.test_manifest) ... ok
+test_missing (test_lean.Tests.test_missing) ... ok
+test_preview (test_lean.Tests.test_preview) ... ok
+test_report (test_lean.Tests.test_report) ... ok
+test_search (test_lean.Tests.test_search) ... ok
+test_secret (test_lean.Tests.test_secret) ... ok
+test_symbols (test_lean.Tests.test_symbols) ... ok
+test_symlink (test_lean.Tests.test_symlink) ... ok
+test_traversal (test_lean.Tests.test_traversal) ... ok
+test_uninstall_modified (test_lean.Tests.test_uninstall_modified) ... ok
+test_usage (test_lean.Tests.test_usage) ... ok
+test_wrong_types (test_lean.Tests.test_wrong_types) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.169s
+
+OK

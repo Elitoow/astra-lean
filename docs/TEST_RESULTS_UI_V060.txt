@@ -1,0 +1,10 @@
+PASS automatic binding and live start
+PASS rebind on next poll
+PASS missing metadata clears data and stops
+PASS explicit manual fallback
+PASS return to current thread
+PASS delayed automatic response cannot replace manual selection
+PASS no automatic global scan
+PASS explicit global report and rendering
+PASS explicit stateless command analysis
+PASS failed scan clears stale results and re-enables controls

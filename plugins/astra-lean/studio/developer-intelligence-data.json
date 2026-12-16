@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "phase": "P09.5 local qualification",
+  "inference_started": false,
+  "historical_results_changed": false,
+  "human_independent_review": "pending",
+  "requalification": {
+    "status": "passed",
+    "workloads_total": 14,
+    "selective_candidate_count": 13,
+    "workspaces_hash_checked": 28,
+    "candidate_results_are_model_quality_results": false
+  },
+  "scale": {
+    "cases": [
+      {
+        "files": 360,
+        "coverage": {
+          "cold": "complete",
+          "warm": "complete",
+          "changed": "complete"
+        },
+        "indexed": {
+          "cold": 360,
+          "warm": 360,
+          "changed": 360
+        },
+        "reused_rows_warm": 360,
+        "detected_changed_paths": [
+          "src/module_00000.py"
+        ],
+        "bytes_hashed": {
+          "cold": 13930,
+          "warm": 13930,
+          "changed": 13930
+        },
+        "seconds": {
+          "cold": 1.901976,
+          "warm": 0.215447,
+          "one_modified_file": 0.202585
+        },
+        "process_cpu_seconds": {
+          "cold": 0.265625,
+          "warm": 0.21875,
+          "one_modified_file": 0.1875
+        },
+        "peak_python_tracemalloc_mb": 1.276,
+        "process_peak_working_set_mb": 24.965,
+        "index_database_bytes": 114688,
+        "raw_contents_persisted": false,
+        "verified_exact_file_coverage": true
+      },
+      {
+        "files": 1000,
+        "coverage": {
+          "cold": "complete",
+          "warm": "complete",
+          "changed": "complete"
+        },
+        "indexed": {
+          "cold": 1000,
+          "warm": 1000,
+          "changed": 1000
+        },
+        "reused_rows_warm": 1000,
+        "detected_changed_paths": [
+          "src/module_00000.py"
+        ],
+        "bytes_hashed": {
+          "cold": 38890,
+          "warm": 38890,
+          "changed": 38890
+        },
+        "seconds": {
+          "cold": 3.997738,
+          "warm": 0.579656,
+          "one_modified_file": 0.580065
+        },
+        "process_cpu_seconds": {
+          "cold": 0.71875,
+          "warm": 0.5625,
+          "one_modified_file": 0.5625
+        },
+        "peak_python_tracemalloc_mb": 3.236,
+        "process_peak_working_set_mb": 30.383,
+        "index_database_bytes": 303104,
+        "raw_contents_persisted": false,
+        "verified_exact_file_coverage": true
+      },
+      {
+        "files": 10000,
+        "coverage": {
+          "cold": "complete",
+          "warm": "complete",
+          "changed": "complete"
+        },
+        "indexed": {
+          "cold": 10000,
+          "warm": 10000,
+          "changed": 10000
+        },
+        "reused_rows_warm": 10000,
+        "detected_changed_paths": [
+          "src/module_00000.py"
+        ],
+        "bytes_hashed": {
+          "cold": 398890,
+          "warm": 398890,
+          "changed": 398890
+        },
+        "seconds": {
+          "cold": 54.98026,
+          "warm": 8.497643,
+          "one_modified_file": 8.3924
+        },
+        "process_cpu_seconds": {
+          "cold": 9.171875,
+          "warm": 6.640625,
+          "one_modified_file": 7.6875
+        },
+        "peak_python_tracemalloc_mb": 28.981,
+        "process_peak_working_set_mb": 88.566,
+        "index_database_bytes": 2953216,
+        "raw_contents_persisted": false,
+        "verified_exact_file_coverage": true
+      }
+    ],
+    "dataset_note": "Generated Python text files in temporary directories; not representative of Unity asset DB, real filesystem contention, or model context.",
+    "precision_note": "File-record precision is exact by construction for this synthetic tree; symbol semantic precision is assessed only by parser adversarial tests."
+  },
+  "token_savings_claimed": false,
+  "capabilities": [
+    {
+      "id": "MW01",
+      "category": "logs",
+      "project": "Unity",
+      "module": "log",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "complete",
+      "local_seconds": 0.007055,
+      "context_utf8_bytes": 550,
+      "workspace_hashes_verified": true,
+      "limitation": "Log fixture grammar only; original log remains available."
+    },
+    {
+      "id": "MW02",
+      "category": "code_investigation",
+      "project": "Python",
+      "module": "code",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "verified_reference",
+      "local_seconds": 0.001223,
+      "context_utf8_bytes": 867,
+      "workspace_hashes_verified": true,
+      "limitation": "Python AST/focus; no caller behavior inferred."
+    },
+    {
+      "id": "MW03",
+      "category": "code_investigation",
+      "project": "Unity_CSharp",
+      "module": "bypass",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "verified_reference",
+      "local_seconds": 2.403667,
+      "context_utf8_bytes": 1479,
+      "workspace_hashes_verified": true,
+      "limitation": "Roslyn syntax tree; references are syntactic, not compiler-bound; Unity Editor serialization not compiled."
+    },
+    {
+      "id": "MW04",
+      "category": "code_investigation",
+      "project": "JavaScript",
+      "module": "bypass",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "verified_reference",
+      "local_seconds": 0.181087,
+      "context_utf8_bytes": 965,
+      "workspace_hashes_verified": true,
+      "limitation": "TypeScript compiler AST for JavaScript; no execution or type checking."
+    },
+    {
+      "id": "MW05",
+      "category": "test_failure",
+      "project": "Python_unittest",
+      "module": "test",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "summary_parsed",
+      "local_seconds": 0.000895,
+      "context_utf8_bytes": 455,
+      "workspace_hashes_verified": true,
+      "limitation": "Explicit unittest text summary; original output and tests remain available."
+    },
+    {
+      "id": "MW06",
+      "category": "test_failure",
+      "project": "JavaScript_Jest",
+      "module": "bypass",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "summary_parsed",
+      "local_seconds": 0.000533,
+      "context_utf8_bytes": 486,
+      "workspace_hashes_verified": true,
+      "limitation": "Explicit Jest counters; test bodies still require source verification."
+    },
+    {
+      "id": "MW07",
+      "category": "test_failure",
+      "project": "CSharp_dotnet_test",
+      "module": "bypass",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "summary_parsed",
+      "local_seconds": 0.000419,
+      "context_utf8_bytes": 513,
+      "workspace_hashes_verified": true,
+      "limitation": "dotnet test summary; TRX supported under strict XML size/DTD limits."
+    },
+    {
+      "id": "MW08",
+      "category": "build_diagnosis",
+      "project": "Python_CI",
+      "module": "build",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "complete",
+      "local_seconds": 0.001516,
+      "context_utf8_bytes": 1470,
+      "workspace_hashes_verified": true,
+      "limitation": "Existing explicit pipeline manifest and log contract."
+    },
+    {
+      "id": "MW09",
+      "category": "build_diagnosis",
+      "project": "Unity",
+      "module": "bypass",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "complete",
+      "local_seconds": 0.000692,
+      "context_utf8_bytes": 423,
+      "workspace_hashes_verified": true,
+      "limitation": "Recognized Unity C# compiler line only; no causal chain or recovery inferred."
+    },
+    {
+      "id": "MW10",
+      "category": "large_repository",
+      "project": "Python_CSharp_JavaScript",
+      "module": "bypass",
+      "order": "BA",
+      "status": "bypass",
+      "preflight": "Bypass",
+      "reason": "large_repository_index_can_cover_files_but_project_context_exceeds_safe_packet_or_symbol_binding_is_incomplete",
+      "guard": null,
+      "local_seconds": 1.909248,
+      "context_utf8_bytes": 0,
+      "workspace_hashes_verified": true,
+      "limitation": "Bypass retained: 360-file cross-language packet is too broad; semantic cross-project binding is not qualified."
+    },
+    {
+      "id": "MW11",
+      "category": "logs",
+      "project": "JavaScript_Webpack",
+      "module": "log",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "complete",
+      "local_seconds": 0.005926,
+      "context_utf8_bytes": 462,
+      "workspace_hashes_verified": true,
+      "limitation": "Existing webpack log compactor and source verification pointers."
+    },
+    {
+      "id": "MW12",
+      "category": "code_investigation",
+      "project": "Unity_CSharp",
+      "module": "bypass",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "verified_reference",
+      "local_seconds": 1.821341,
+      "context_utf8_bytes": 1481,
+      "workspace_hashes_verified": true,
+      "limitation": "Roslyn syntax tree; Unity-specific semantics and serialized bindings remain uncompiled."
+    },
+    {
+      "id": "MW13",
+      "category": "code_investigation",
+      "project": "Python",
+      "module": "code",
+      "order": "BA",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "verified_reference",
+      "local_seconds": 0.001195,
+      "context_utf8_bytes": 732,
+      "workspace_hashes_verified": true,
+      "limitation": "Python AST/focus exact symbol; caller behavior remains unverified."
+    },
+    {
+      "id": "MW14",
+      "category": "build_diagnosis",
+      "project": "JavaScript_Node",
+      "module": "bypass",
+      "order": "AB",
+      "status": "selective_candidate",
+      "preflight": "Selective",
+      "reason": "explicit_opt_in",
+      "guard": "complete",
+      "local_seconds": 0.000597,
+      "context_utf8_bytes": 415,
+      "workspace_hashes_verified": true,
+      "limitation": "Explicit TypeScript compiler diagnostic; unknown build failures force Bypass."
+    }
+  ],
+  "source_versions": {
+    "typescript": "5.9.3",
+    "csharp": "Microsoft Roslyn from local .NET SDK 10.0.403"
+  }
+}

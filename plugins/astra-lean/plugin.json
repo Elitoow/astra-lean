@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "astra-lean",
+  "version": "0.9.0-alpha.1",
+  "description": "Quality-first coding workflow with local evidence retrieval and usage measurement.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true
+    }
+  }
+}
